@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zompopo Estudio · Diseño gráfico y marcas</title>
+<meta name="description" content="Zompopo Estudio: logos, identidad de marca, pósters y empaques para negocios de El Salvador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ciruela:#2b1a3a;
+    --naranja:#ff5a1f;
+    --hoja:#3fae6a;
+    --lila:#c9b6ff;
+    --niebla:#eceaf2;
+    --blanco:#ffffff;
+    --display:"Syne", system-ui, sans-serif;
+    --body:"Instrument Sans", system-ui, sans-serif;
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--niebla);color:var(--ciruela);line-height:1.55;font-size:1.0625rem}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+  /* barra */
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .marca{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none}
+  .marca svg{width:28px;height:28px}
+  .top nav{display:flex;gap:1.75rem;font-weight:500}
+  .top nav a{text-decoration:none}
+  .top nav a:hover{color:var(--naranja)}
+
+  /* hero */
+  .hero{position:relative;padding:3rem 0 4rem;overflow:hidden}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,13vw,11rem);line-height:.86;letter-spacing:-.04em}
+  .hero h1 > span{display:block}
+  .hero h1 .o{color:var(--naranja)}
+  .hero .bajada{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;align-items:end}
+  .hero p{font-size:1.25rem;max-width:36ch}
+  .cta{justify-self:end;display:flex;gap:.75rem;flex-wrap:wrap}
+  .btn{display:inline-block;font:inherit;font-weight:600;padding:.95rem 1.5rem;border-radius:14px;text-decoration:none;background:var(--ciruela);color:var(--blanco);border:0;cursor:pointer;transition:transform .16s var(--ease),background .2s}
+  .btn:hover{background:var(--naranja)}
+  .btn:active{transform:scale(.97)}
+  .btn.claro{background:transparent;color:var(--ciruela);box-shadow:inset 0 0 0 2px var(--ciruela)}
+  .btn.claro:hover{background:var(--ciruela);color:var(--blanco)}
+
+  /* fila de zompopos: el momento memorable */
+  .fila{position:relative;height:56px;margin-top:3rem;border-top:2px dashed rgba(43,26,58,.25)}
+  .zompopo{position:absolute;top:8px;left:-80px;width:64px;height:40px;animation:camina 18s linear infinite}
+  .zompopo:nth-child(2){animation-delay:-4.5s}
+  .zompopo:nth-child(3){animation-delay:-9s}
+  .zompopo:nth-child(4){animation-delay:-13.5s}
+  @keyframes camina{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 120px))}}
+  .zompopo .hojita{transform-origin:40px 14px;animation:balancea .6s ease-in-out infinite alternate}
+  @keyframes balancea{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+  section{padding:5.5rem 0}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em;margin-bottom:1rem}
+  .intro{max-width:56ch;margin-bottom:3rem;font-size:1.15rem}
+
+  /* trabajos */
+  .trabajos{background:var(--blanco)}
+  .filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .filtros button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--ciruela);background:transparent;color:var(--ciruela);cursor:pointer;transition:background .2s,color .2s}
+  .filtros button[aria-pressed="true"]{background:var(--ciruela);color:var(--blanco)}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.25rem}
+  .pieza{grid-column:span 2;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .pieza.ancha{grid-column:span 4}
+  .pieza .lienzo{border-radius:20px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;transition:transform .35s var(--ease)}
+  .pieza.ancha .lienzo{aspect-ratio:8.6/3}
+  .pieza.ancha.full{grid-column:span 6}
+  .pieza.ancha.full .lienzo{aspect-ratio:16/5}
+  .pieza:hover .lienzo{transform:translateY(-4px)}
+  .pieza .lienzo svg{width:100%;height:100%;display:block}
+  .pieza h3{font-size:1.1rem;margin-top:.8rem}
+  .pieza p{font-size:.95rem;color:#6a5f76}
+  .pieza[hidden]{display:none}
+
+  /* ficha */
+  dialog{margin:auto;border:0;border-radius:24px;padding:0;max-width:880px;width:calc(100% - 2rem);color:var(--ciruela)}
+  dialog::backdrop{background:rgba(43,26,58,.55)}
+  dialog[open]{animation:abre .3s var(--ease)}
+  @keyframes abre{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .ficha{display:grid;grid-template-columns:1fr 1fr}
+  .ficha .vista{min-height:340px;display:grid;place-items:center}
+  .ficha .vista svg{width:100%;height:100%}
+  .ficha .texto{padding:2rem}
+  .ficha h3{font-family:var(--display);font-size:1.8rem;line-height:1.05;margin-bottom:.25rem}
+  .ficha .tipo{color:#6a5f76;margin-bottom:1.25rem}
+  .ficha dt{font-weight:600;margin-top:1rem}
+  .ficha dd{color:#4a3f55}
+  .paleta{display:flex;gap:.4rem;margin-top:.5rem}
+  .paleta span{width:36px;height:36px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+  .cerrar{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:0;background:var(--blanco);font-size:1.3rem;cursor:pointer;box-shadow:0 2px 8px rgba(43,26,58,.2)}
+
+  /* proceso: es una secuencia real */
+  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;counter-reset:paso}
+  .paso{border-top:4px solid var(--ciruela);padding-top:1.25rem;counter-increment:paso}
+  .paso::before{content:counter(paso);font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--naranja);line-height:1}
+  .paso h3{font-size:1.2rem;margin:.5rem 0 .3rem}
+  .paso p{color:#4a3f55}
+
+  /* servicios */
+  .servicios{background:var(--ciruela);color:var(--blanco)}
+  .servicios .intro{color:#d9d0e6}
+  .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .plan{border-radius:20px;padding:2rem;background:#3a2850}
+  .plan.destacado{background:var(--lila);color:var(--ciruela)}
+  .plan h3{font-family:var(--display);font-size:1.5rem}
+  .plan .precio{font-size:2.2rem;font-weight:600;margin:.75rem 0}
+  .plan .precio small{font-size:1rem;font-weight:400}
+  .plan ul{list-style:none;display:grid;gap:.5rem}
+  .plan li::before{content:"✓ ";color:var(--hoja);font-weight:700}
+  .plan.destacado li::before{color:var(--ciruela)}
+
+  /* contacto */
+  .contacto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  form{display:grid;gap:1rem}
+  label{font-weight:600;display:grid;gap:.35rem}
+  input,select,textarea{font:inherit;padding:.85rem 1rem;border-radius:12px;border:2px solid #cfc7da;background:var(--blanco);color:var(--ciruela)}
+  input:focus,select:focus,textarea:focus{border-color:var(--ciruela);outline:none}
+  textarea{min-height:120px;resize:vertical}
+  .aviso{font-weight:600;color:var(--hoja);min-height:1.5em}
+
+  footer{padding:2.5rem 0;border-top:2px solid #d8d2e0;font-size:.9rem;color:#6a5f76}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .top nav{display:none}
+    .hero .bajada,.ficha,.contacto .wrap{grid-template-columns:1fr}
+    .cta{justify-self:start}
+    .grid{grid-template-columns:1fr 1fr}
+    .pieza,.pieza.ancha{grid-column:span 2}
+    .pieza.ancha .lienzo{aspect-ratio:4/3}
+    .pasos{grid-template-columns:1fr 1fr}
+    .planes{grid-template-columns:1fr}
+    .ficha .vista{min-height:240px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .zompopo{display:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hormiga" viewBox="0 0 64 40">
+      <g class="hojita"><path d="M30 14 C34 -2 58 -4 60 10 C52 18 38 20 30 14Z" fill="#3fae6a"/><path d="M31 14 L56 6" stroke="#2b7d4b" stroke-width="1.2"/></g>
+      <g fill="#2b1a3a">
+        <ellipse cx="14" cy="28" rx="9" ry="6"/>
+        <ellipse cx="27" cy="27" rx="5" ry="4"/>
+        <circle cx="37" cy="24" r="5"/>
+        <path d="M40 20 L46 12 M41 21 L48 16" stroke="#2b1a3a" stroke-width="1.6" fill="none"/>
+        <path d="M12 32 L6 39 M16 33 L14 39 M25 30 L22 38 M28 30 L31 38 M30 29 L38 36" stroke="#2b1a3a" stroke-width="1.6" fill="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#"><svg aria-hidden="true"><use href="#hormiga"/></svg>Zompopo Estudio</a>
+    <nav aria-label="Principal">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1><span>Marcas que</span><span>cargan más</span><span>de lo que pesan<span class="o">.</span></span></h1>
+      <div class="bajada">
+        <p>Somos un estudio pequeño de diseño gráfico. Hacemos logos, identidad de marca, pósters y empaques para negocios que quieren verse tan bien como trabajan.</p>
+        <div class="cta">
+          <a class="btn" href="#trabajos">Ver trabajos</a>
+          <a class="btn claro" href="#contacto">Cotizar un proyecto</a>
+        </div>
+      </div>
+    </div>
+    <div class="fila" aria-hidden="true">
+      <svg class="zompopo"><use href="#hormiga"/></svg>
+      <svg class="zompopo"><use href="#hormiga"/></svg>
+      <svg class="zompopo"><use href="#hormiga"/></svg>
+      <svg class="zompopo"><use href="#hormiga"/></svg>
+    </div>
+  </div>
+
+  <section class="trabajos" id="trabajos">
+    <div class="wrap">
+      <h2>Trabajos</h2>
+      <p class="intro">Una selección de proyectos. Toca cualquiera para ver qué pedía el cliente y cómo lo resolvimos.</p>
+      <div class="filtros" role="group" aria-label="Filtrar trabajos">
+        <button type="button" aria-pressed="true" data-f="todo">Todo</button>
+        <button type="button" aria-pressed="false" data-f="logo">Logos</button>
+        <button type="button" aria-pressed="false" data-f="poster">Pósters</button>
+        <button type="button" aria-pressed="false" data-f="empaque">Empaques</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <p class="intro">Cuatro pasos, siempre en este orden. Tú apruebas cada uno antes de seguir.</p>
+      <div class="pasos">
+        <div class="paso"><h3>Escuchar</h3><p>Una reunión para entender tu negocio, tu público y lo que no te gusta.</p></div>
+        <div class="paso"><h3>Bocetar</h3><p>Tres rutas distintas en papel y pantalla. Eliges una para desarrollar.</p></div>
+        <div class="paso"><h3>Diseñar</h3><p>Afinamos la ruta elegida: colores, letras y aplicaciones reales.</p></div>
+        <div class="paso"><h3>Entregar</h3><p>Archivos listos para imprimir y para redes, más una guía de uso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <p class="intro">Precios de referencia. Cada proyecto se cotiza según lo que necesites.</p>
+      <div class="planes">
+        <div class="plan"><h3>Logo</h3><p class="precio">$120 <small>desde</small></p><ul><li>Tres propuestas</li><li>Dos rondas de cambios</li><li>Versiones a color y una tinta</li></ul></div>
+        <div class="plan destacado"><h3>Marca completa</h3><p class="precio">$350 <small>desde</small></p><ul><li>Logo y paleta de colores</li><li>Tipografías y guía de uso</li><li>Tarjetas y plantillas para redes</li></ul></div>
+        <div class="plan"><h3>Póster o empaque</h3><p class="precio">$80 <small>desde</small></p><ul><li>Diseño listo para imprenta</li><li>Adaptación a formato de redes</li><li>Una ronda de cambios</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2>Cuéntanos tu idea</h2>
+        <p class="intro">Respondemos en un día hábil con preguntas y una cotización.</p>
+      </div>
+      <form id="form" novalidate>
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        <label>¿Qué necesitas?
+          <select name="tipo"><option>Logo</option><option>Marca completa</option><option>Póster o empaque</option><option>Todavía no sé</option></select>
+        </label>
+        <label>Cuéntanos más<textarea name="mensaje" placeholder="Tu negocio, para cuándo lo necesitas, ideas que tengas..."></textarea></label>
+        <button class="btn" type="submit">Enviar solicitud</button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="ficha" aria-labelledby="f-titulo">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="ficha">
+    <div class="vista" id="f-vista"></div>
+    <div class="texto">
+      <h3 id="f-titulo"></h3>
+      <p class="tipo" id="f-tipo"></p>
+      <dl>
+        <dt>El encargo</dt><dd id="f-reto"></dd>
+        <dt>La solución</dt><dd id="f-sol"></dd>
+        <dt>Paleta</dt><dd><div class="paleta" id="f-paleta"></div></dd>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>Zompopo Estudio · San Salvador</span>
+    <span>Estudio y clientes ficticios. Proyecto de práctica diseñado y programado por Ricardo Pérez.</span>
+  </div>
+</footer>
+
+<script>
+const trabajos = [
+  {
+    id:"cumbre", tipo:"logo", ancha:true, nombre:"Café Cumbre", cat:"Logo e identidad · Cafetería",
+    reto:"Una cafetería de altura quería una marca que hablara del volcán sin caer en el dibujo de montaña de siempre.",
+    sol:"La taza y el volcán son la misma forma: el vapor sale del cráter. Funciona en sello, vaso y letrero.",
+    paleta:["#1f3b2d","#c8743a","#f3e9d8","#8fae8b"],
+    svg:`<svg viewBox="0 0 400 300" role="img" aria-label="Logo de Café Cumbre"><rect width="400" height="300" fill="#1f3b2d"/>
+      <path d="M200 70 q-14 -18 0 -34 M222 74 q-14 -18 0 -34 M178 74 q-14 -18 0 -34" stroke="#f3e9d8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M120 190 L176 92 L224 92 L280 190 Z" fill="#c8743a"/>
+      <path d="M176 92 L190 112 L200 100 L212 114 L224 92Z" fill="#f3e9d8"/>
+      <rect x="110" y="190" width="180" height="18" rx="9" fill="#f3e9d8"/>
+      <text x="200" y="250" text-anchor="middle" font-family="Syne" font-weight="800" font-size="30" fill="#f3e9d8" letter-spacing="2">CAFÉ CUMBRE</text></svg>`
+  },
+  {
+    id:"barriletes", tipo:"poster", nombre:"Festival de Barriletes", cat:"Póster · Evento cultural",
+    reto:"Un festival de barriletes en noviembre necesitaba un póster que se leyera de lejos en postes y paradas de bus.",
+    sol:"Tres barriletes de formas puras que suben en diagonal. Fondo de cielo plano para que la fecha resalte.",
+    paleta:["#7fc8f8","#ff5a1f","#ffd23f","#2b1a3a"],
+    svg:`<svg viewBox="0 0 300 300" role="img" aria-label="Póster del Festival de Barriletes"><rect width="300" height="300" fill="#7fc8f8"/>
+      <path d="M90 40 L130 90 L90 150 L50 90Z" fill="#ff5a1f"/><path d="M90 40 L90 150 M50 90 L130 90" stroke="#2b1a3a" stroke-width="2"/>
+      <path d="M90 150 q20 20 0 40 q-20 20 0 40" stroke="#2b1a3a" stroke-width="2" fill="none"/>
+      <path d="M200 30 L235 70 L200 120 L165 70Z" fill="#ffd23f"/><path d="M200 120 q-15 25 5 45" stroke="#2b1a3a" stroke-width="2" fill="none"/>
+      <path d="M240 140 L262 165 L240 196 L218 165Z" fill="#2b1a3a"/>
+      <text x="150" y="250" text-anchor="middle" font-family="Syne" font-weight="800" font-size="26" fill="#2b1a3a">BARRILETES</text>
+      <text x="150" y="280" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="15" fill="#2b1a3a">2 de noviembre · Entrada libre</text></svg>`
+  },
+  {
+    id:"burbuja", tipo:"logo", nombre:"Lavandería Burbuja", cat:"Logo · Servicio local",
+    reto:"Una lavandería de barrio quería verse limpia y amigable, y que el logo se pudiera pintar fácil en la fachada.",
+    sol:"Letras redondas que se apoyan en burbujas. Dos colores planos para pintar con plantilla.",
+    paleta:["#c9b6ff","#2b1a3a","#ffffff","#5b8def"],
+    svg:`<svg viewBox="0 0 300 300" role="img" aria-label="Logo de Lavandería Burbuja"><rect width="300" height="300" fill="#c9b6ff"/>
+      <circle cx="90" cy="110" r="42" fill="#fff"/><circle cx="160" cy="80" r="26" fill="#fff" opacity=".8"/><circle cx="205" cy="120" r="34" fill="#5b8def"/>
+      <circle cx="78" cy="98" r="10" fill="#c9b6ff"/>
+      <text x="150" y="215" text-anchor="middle" font-family="Syne" font-weight="800" font-size="40" fill="#2b1a3a">burbuja</text>
+      <text x="150" y="245" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="14" fill="#2b1a3a" letter-spacing="3">LAVANDERÍA</text></svg>`
+  },
+  {
+    id:"cacao", tipo:"empaque", nombre:"Chocolate Tunco", cat:"Empaque · Producto artesanal",
+    reto:"Una marca de chocolate artesanal necesitaba un empaque que destacara en tiendas de recuerdos junto a productos importados.",
+    sol:"Una franja de patrón de mazorcas recortadas y el porcentaje de cacao en grande, porque es lo primero que buscan.",
+    paleta:["#e9b44c","#5a2e1b","#f6efe6","#3fae6a"],
+    svg:`<svg viewBox="0 0 300 300" role="img" aria-label="Empaque de Chocolate Tunco"><rect width="300" height="300" fill="#e9b44c"/>
+      <rect x="70" y="30" width="160" height="240" rx="8" fill="#5a2e1b"/>
+      <g fill="#e9b44c" opacity=".9">${[0,1,2,3].map(i=>`<ellipse cx="${100+i*33}" cy="70" rx="11" ry="20"/>`).join("")}</g>
+      <g fill="#3fae6a">${[0,1,2].map(i=>`<ellipse cx="${116+i*33}" cy="105" rx="11" ry="20"/>`).join("")}</g>
+      <text x="150" y="190" text-anchor="middle" font-family="Syne" font-weight="800" font-size="54" fill="#f6efe6">70%</text>
+      <text x="150" y="222" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="15" fill="#f6efe6" letter-spacing="2">CHOCOLATE TUNCO</text>
+      <text x="150" y="245" text-anchor="middle" font-family="Instrument Sans" font-size="12" fill="#e9b44c">Cacao salvadoreño</text></svg>`
+  },
+  {
+    id:"fuerza", tipo:"logo", nombre:"Fuerza Norte Gym", cat:"Logo · Gimnasio",
+    reto:"Un gimnasio nuevo quería una marca fuerte que funcionara bordada en camisetas y en un letrero de luz.",
+    sol:"Una F construida con discos de pesas. Trazos gruesos para que el bordado no pierda detalle.",
+    paleta:["#121f3d","#3fae6a","#ffffff","#9aa5b8"],
+    svg:`<svg viewBox="0 0 300 300" role="img" aria-label="Logo de Fuerza Norte Gym"><rect width="300" height="300" fill="#121f3d"/>
+      <rect x="110" y="60" width="26" height="130" rx="4" fill="#fff"/>
+      <rect x="110" y="60" width="90" height="26" rx="4" fill="#fff"/><rect x="110" y="112" width="66" height="24" rx="4" fill="#fff"/>
+      <circle cx="210" cy="73" r="20" fill="#3fae6a"/><circle cx="186" cy="124" r="16" fill="#3fae6a"/>
+      <text x="150" y="245" text-anchor="middle" font-family="Syne" font-weight="800" font-size="28" fill="#fff" letter-spacing="1">FUERZA NORTE</text></svg>`
+  },
+  {
+    id:"jazz", tipo:"poster", ancha:true, full:true, nombre:"Jazz en el Centro", cat:"Póster · Concierto",
+    reto:"Una serie de conciertos nocturnos en el Centro Histórico quería un póster que se sintiera de noche y con ritmo.",
+    sol:"El título se dobla como el sonido de una trompeta. Las ondas guían la vista hacia la fecha y el lugar.",
+    paleta:["#2b1a3a","#ff5a1f","#c9b6ff","#ffd23f"],
+    svg:`<svg viewBox="0 0 400 300" role="img" aria-label="Póster de Jazz en el Centro"><rect width="400" height="300" fill="#2b1a3a"/>
+      ${[0,1,2,3,4].map(i=>`<path d="M-10 ${150+i*14} C 100 ${90+i*14}, 200 ${210+i*14}, 410 ${130+i*14}" stroke="${["#ff5a1f","#c9b6ff","#ffd23f","#c9b6ff","#ff5a1f"][i]}" stroke-width="3" fill="none" opacity=".9"/>`).join("")}
+      <text x="30" y="80" font-family="Syne" font-weight="800" font-size="58" fill="#fff">JAZZ</text>
+      <text x="30" y="120" font-family="Syne" font-weight="600" font-size="24" fill="#c9b6ff">en el Centro</text>
+      <text x="370" y="270" text-anchor="end" font-family="Instrument Sans" font-weight="600" font-size="15" fill="#ffd23f">Viernes · 7:00 pm · Plaza Libertad</text></svg>`
+  }
+];
+
+const grid = document.getElementById("grid");
+grid.innerHTML = trabajos.map(t => `
+  <button class="pieza${t.ancha ? " ancha" : ""}${t.full ? " full" : ""}" data-id="${t.id}" data-tipo="${t.tipo}" type="button">
+    <div class="lienzo" style="background:${t.paleta[0]}">${t.svg}</div>
+    <h3>${t.nombre}</h3><p>${t.cat}</p>
+  </button>`).join("");
+
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  grid.querySelectorAll(".pieza").forEach(p => {
+    p.hidden = !(f === "todo" || p.dataset.tipo === f);
+    p.classList.toggle("ancha", f === "todo" && trabajos.find(t => t.id === p.dataset.id).ancha);
+  });
+}));
+
+const ficha = document.getElementById("ficha");
+grid.addEventListener("click", e => {
+  const p = e.target.closest(".pieza"); if (!p) return;
+  const t = trabajos.find(x => x.id === p.dataset.id);
+  document.getElementById("f-vista").innerHTML = t.svg;
+  document.getElementById("f-vista").style.background = t.paleta[0];
+  document.getElementById("f-titulo").textContent = t.nombre;
+  document.getElementById("f-tipo").textContent = t.cat;
+  document.getElementById("f-reto").textContent = t.reto;
+  document.getElementById("f-sol").textContent = t.sol;
+  document.getElementById("f-paleta").innerHTML = t.paleta.map(c => `<span style="background:${c}" title="${c}"></span>`).join("");
+  ficha.showModal();
+});
+ficha.querySelector(".cerrar").addEventListener("click", () => ficha.close());
+ficha.addEventListener("click", e => { if (e.target === ficha) ficha.close(); });
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, aviso = document.getElementById("aviso");
+  if (!f.nombre.value.trim() || !f.correo.checkValidity() || !f.correo.value) {
+    aviso.style.color = "#c0392b";
+    aviso.textContent = "Escribe tu nombre y un correo válido para poder responderte.";
+    return;
+  }
+  aviso.style.color = "";
+  aviso.textContent = `Gracias, ${f.nombre.value.trim()}. Solicitud enviada (es una demostración).`;
+  f.reset();
+});
+</script>
+</body>
+</html>
